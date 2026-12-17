@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.12.0+cpu
+torchvision==0.27.0+cpu
+rasterio==1.5.0
+numpy==2.2.6
+pandas==3.0.3
+pyyaml==6.0.3
+scipy==1.17.1
+matplotlib==3.11.0
+streamlit==1.58.0
+bcrypt==5.0.0
+huggingface_hub>=0.25.0
+setuptools>=61.0

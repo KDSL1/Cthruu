@@ -1,0 +1,20 @@
+pairing:
+  min_cloud_pct: 10.0         # Cloudy scene must have at least 10% clouds
+  max_cloud_pct: 95.0         # Cloudy scene cannot be 100% occluded
+  target_max_cloud_pct: 5.0   # Clear target scene must have <= 5% clouds
+  min_usable_pairs: 1         # Minimum pairs required before raising shortfall warning
+
+sen12mscr:
+  raw_dir: "data/raw/sen12mscr"
+  s2_scale_factor: 10000.0    # Sentinel-2 integer DN scale factor (10000 -> 1.0 reflectance)
+  sar_db_min: -25.0           # S1 dB minimum clip
+  sar_db_max: 0.0             # S1 dB maximum clip
+  # Cloud detection on real Sentinel-2 reflectance [0, 1]
+  cloud_brightness_thresh: 0.20  # Brightness threshold across VIS/NIR
+  cloud_cirrus_thresh: 0.015     # Cirrus band B10 threshold (Band 11 in 13-band raster)
+  dilation_radius_px: 3          # Dilation radius for cloud edge buffer / shadows
+
+split:
+  train_scenes: ["102", "104", "107", "116"]
+  val_scenes: ["108"]
+  test_scenes: ["112"]

@@ -1,0 +1,17 @@
+# Phase 6: MC Dropout Uncertainty & Evidence-Preserving Fusion Configuration
+# IMPORTANT: insufficient_evidence_threshold is NEVER hard-coded.
+# Calibrate it on the VAL split (Scene 108) only using:
+#   python scripts/eval_uncertainty.py --run-dir experiments/phase4_unet/<run_id> --pack-dir data/processed/colab_pack --save-config
+mc_dropout:
+  n_passes: 10
+  seed: 42
+
+calibration:
+  calibrated: false
+  calibrated_on_split: null
+  calibrated_run_id: null
+  calibrated_checkpoint_sha256: null
+  calibration_method: "val_cloudy_quantile"
+  target_insufficient_quantile: 0.90
+  insufficient_evidence_threshold: null
+  notes: "Uncalibrated until scripts/eval_uncertainty.py is run on a trained checkpoint (VAL split only)."

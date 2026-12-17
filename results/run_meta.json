@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baselines_20261204T170051Z_e4e8e2bf",
+  "timestamp_utc": "2026-12-04T17:19:14.410476+00:00",
+  "git_commit": "21722d8294efec10a4a1680452d53ed10c6135a9",
+  "git_dirty": true,
+  "config": {
+    "script": "scripts/eval_baselines.py",
+    "splits_evaluated": [
+      "val",
+      "test"
+    ],
+    "baselines": [
+      "cloudy_input_as_is",
+      "train_mean_constant",
+      "sar_ridge_regression"
+    ],
+    "data_range": 1.0,
+    "sam_bands": [
+      "B3_Green",
+      "B4_Red",
+      "B8_NIR"
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 42,
+    "evaluation_mode": "raw_baseline_prediction_full_and_cloud_region",
+    "ci_caveat": "Tiles in this split originate from a single geographic scene and are spatially correlated; tile-level bootstrap 95% CIs capture within-scene variability only and understate true cross-scene generalization uncertainty.",
+    "fitted_on_train_only": {
+      "train_tiles": 819,
+      "train_valid_pixels": 53673984,
+      "train_mean_per_band": [
+        0.09938728991002364,
+        0.08854994733638002,
+        0.15499044783916016
+      ],
+      "ridge_alpha": 1.0,
+      "sar_ridge_feature_names": [
+        "SAR_VV_norm",
+        "SAR_VH_norm",
+        "intercept"
+      ],
+      "sar_ridge_target_bands": [
+        "B3_Green",
+        "B4_Red",
+        "B8_NIR"
+      ],
+      "sar_ridge_weights": [
+        [
+          0.005236799601328352,
+          0.005080172064686807,
+          -0.06145778711647497
+        ],
+        [
+          -0.02895113833488654,
+          -0.04014682526890289,
+          0.051706029115158314
+        ]
+      ],
+      "sar_ridge_intercept": [
+        0.10893583413635452,
+        0.10302037066254398,
+        0.167296914964015
+      ]
+    }
+  },
+  "preprocess_config_path": "A:\\CTHRU\\configs\\preprocess.yaml",
+  "preprocess_config_sha256": "137bacd68b3862c4ad67d1e9a2a0061bde57d60e56a0790d069493dafbf43b93",
+  "splits_path": "A:\\CTHRU\\data\\splits.json",
+  "splits_sha256": "00ccdf232bc82139f9e0d9df3fe8fe6ac3cf870b372c4af87d1dce6cf489c785",
+  "manifest_path": "A:\\CTHRU\\data\\manifest.csv",
+  "manifest_sha256": "4d373b7f516b8b9001f9b12f0cd714fb1c2a64d2a7660412d8acf8eabec7fc3a",
+  "data_manifest_json_path": "A:\\CTHRU\\data\\processed\\data_manifest.json",
+  "data_manifest_json_sha256": "eb59de8b527e5aa11857d796a0c4ea6a3a09b469c582ea1566d63013c6536345",
+  "python_version": "3.13.12",
+  "torch_version": "2.12.0+cpu",
+  "numpy_version": "2.2.6",
+  "cuda_available": false,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "extra": {
+    "outputs": {
+      "baselines_csv": "A:\\CTHRU\\results\\baselines.csv",
+      "baselines_per_tile_csv": "A:\\CTHRU\\results\\baselines_per_tile.csv"
+    },
+    "split_counts": {
+      "train": 819,
+      "val": 294,
+      "test": 159
+    },
+    "per_scene_counts": {
+      "train": {
+        "102": 407,
+        "104": 208,
+        "107": 82,
+        "116": 122
+      },
+      "val": {
+        "108": 294
+      },
+      "test": {
+        "112": 159
+      }
+    }
+  }
+}

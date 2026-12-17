@@ -1,0 +1,578 @@
+/* ==========================================================================
+   C-THRU STAGE 8.1 - Custom Glass Header, Cursor, Command Palette & Navigation
+   Version: 1.0.0
+   ========================================================================== */
+
+/* 1. Hide default Streamlit navigation, toolbar, header, and footer */
+[data-testid="stSidebarNav"],
+[data-testid="stHeader"],
+header[data-testid="stHeader"],
+[data-testid="stSidebarHeader"],
+footer,
+.stDeployButton,
+#MainMenu {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"] {
+    top: 64px !important;
+    height: calc(100vh - 64px) !important;
+    z-index: 99980 !important;
+}
+
+.cthru-header-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background: rgba(5, 6, 15, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(124, 92, 255, 0.2);
+    z-index: 9999999 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cthru-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cthru-logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none !important;
+    color: #E8ECF8 !important;
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+}
+
+.cthru-logo-link:focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.cthru-nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.cthru-nav-item {
+    position: relative;
+}
+
+.cthru-nav-link {
+    display: block;
+    padding: 0.5rem 0.85rem;
+    color: #CBD5E1 !important;
+    text-decoration: none !important;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+}
+
+.cthru-nav-link:hover {
+    color: #FFFFFF !important;
+    text-shadow: 0 0 10px rgba(124, 92, 255, 0.6);
+    background: rgba(124, 92, 255, 0.08);
+}
+
+.cthru-nav-link:focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+}
+
+.cthru-nav-link.active {
+    color: #22D3EE !important;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+/* Sliding active indicator underline */
+#cthru-sliding-indicator {
+    position: absolute;
+    bottom: -4px;
+    height: 2px;
+    background: linear-gradient(90deg, #7C5CFF, #22D3EE);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 8px #22D3EE;
+}
+
+.cthru-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Auth Buttons & Account Chip */
+.cthru-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.cthru-btn-outline {
+    border-color: rgba(124, 92, 255, 0.5);
+    color: #E8ECF8 !important;
+    text-decoration: none !important;
+    background: rgba(124, 92, 255, 0.14);
+}
+
+.cthru-btn-outline:hover {
+    border-color: #7C5CFF;
+    background: rgba(124, 92, 255, 0.25);
+    box-shadow: 0 0 12px rgba(124, 92, 255, 0.3);
+}
+
+.cthru-btn-primary {
+    background: linear-gradient(135deg, #7C5CFF, #22D3EE);
+    color: #05060F !important;
+    text-decoration: none !important;
+    border: none;
+}
+
+.cthru-btn-primary:hover {
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+    transform: translateY(-1px);
+}
+
+.cthru-account-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    color: #E8ECF8;
+}
+
+.cthru-plan-pill {
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: rgba(124, 92, 255, 0.25);
+    color: #22D3EE;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+/* Hamburger Drawer for < 1100 px */
+.cthru-hamburger-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    color: #E8ECF8;
+}
+
+.cthru-mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: rgba(5, 6, 15, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(124, 92, 255, 0.3);
+    padding: 1.5rem;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 99980;
+}
+
+.cthru-mobile-drawer.open {
+    display: flex;
+}
+
+@media (max-width: 1099px) {
+    .cthru-nav-menu {
+        display: none !important;
+    }
+    .cthru-hamburger-btn {
+        display: block !important;
+    }
+    .cthru-header-right .cthru-btn,
+    .cthru-header-right .cthru-account-chip {
+        display: none;
+    }
+}
+
+/* 3.1 CSS 3D Perspective Tilt on Cards */
+.glass-card, [data-testid="stMetric"], .instrument-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+body:not(.motion-reduced) .glass-card:hover,
+body:not(.motion-reduced) [data-testid="stMetric"]:hover,
+body:not(.motion-reduced) .instrument-card:hover {
+    transform: translateY(-2px) rotateX(1.5deg) rotateY(-1.5deg);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(124, 92, 255, 0.25);
+}
+
+/* 4. Breadcrumb Line */
+.cthru-breadcrumb-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: #9AA4C7;
+    margin-bottom: 1.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.cthru-breadcrumb-bar a {
+    color: #7C5CFF;
+    text-decoration: none;
+}
+
+.cthru-breadcrumb-bar a:hover {
+    color: #22D3EE;
+    text-decoration: underline;
+}
+
+/* 5. Custom Cursor */
+#cthru-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000000;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+}
+
+#cthru-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999999;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+                height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 0.25s ease,
+                background-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#cthru-cursor-ring.active-hover {
+    width: 54px;
+    height: 54px;
+    border-color: #22D3EE;
+    background-color: rgba(34, 211, 238, 0.15);
+}
+
+#cthru-cursor-ring.active-card {
+    width: 68px;
+    height: 68px;
+    border-color: #7C5CFF;
+    background-color: rgba(124, 92, 255, 0.2);
+}
+
+#cthru-cursor-label {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: #FFFFFF;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#cthru-cursor-ring.active-card #cthru-cursor-label {
+    opacity: 1;
+}
+
+/* Click Pulse animation */
+@keyframes cthru-click-pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+.cthru-pulse-ring {
+    animation: cthru-click-pulse 0.4s ease-out forwards;
+}
+
+/* Cursor fallback on inputs and controls */
+input, textarea {
+    cursor: text !important;
+}
+select, .stSelectbox, .stSlider, [data-testid="stFileUploader"], [role="slider"] {
+    cursor: auto !important;
+}
+
+/* Touch devices: hide custom cursor */
+@media (pointer: coarse) {
+    #cthru-cursor-dot, #cthru-cursor-ring {
+        display: none !important;
+    }
+}
+
+/* 6. Command Palette (Ctrl+K or /) */
+#cthru-cmd-palette-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 6, 15, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000010;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 15vh;
+}
+
+#cthru-cmd-palette-backdrop.open {
+    display: flex;
+}
+
+#cthru-cmd-palette-modal {
+    width: 90%;
+    max-width: 580px;
+    background: #0B1026;
+    border: 1px solid rgba(124, 92, 255, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(124, 92, 255, 0.25);
+    overflow: hidden;
+}
+
+#cthru-cmd-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.2);
+    color: #E8ECF8;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#cthru-cmd-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    list-style: none;
+    margin: 0;
+}
+
+.cthru-cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    color: #E8ECF8;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.cthru-cmd-item:hover, .cthru-cmd-item.selected {
+    background: rgba(124, 92, 255, 0.25);
+    color: #22D3EE;
+}
+
+.cthru-cmd-shortcut {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #9AA4C7;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+}
+
+/* 7. Reveal on scroll & Page Fade */
+.fade-in-page {
+    animation: cthru-page-fade 0.3s ease-out forwards;
+}
+
+@keyframes cthru-page-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-card {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.reveal-card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 8. Custom Dark Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #05060F;
+}
+::-webkit-scrollbar-thumb {
+    background: #1E293B;
+    border-radius: 4px;
+    border: 1px solid rgba(124, 92, 255, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #7C5CFF;
+}
+
+/* 9. Skeleton Loader for model processing */
+.cthru-skeleton {
+    background: linear-gradient(90deg, rgba(124, 92, 255, 0.08) 25%, rgba(124, 92, 255, 0.2) 50%, rgba(124, 92, 255, 0.08) 75%);
+    background-size: 200% 100%;
+    animation: cthru-skeleton-shimmer 1.8s infinite;
+    border-radius: 8px;
+}
+
+@keyframes cthru-skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* 10. Motion and Effects 3-state control */
+body.motion-reduced *,
+body.effects-off * {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.effects-off .glass-card,
+body.effects-off .instrument-card,
+body.effects-off [data-testid="stMetric"],
+body.effects-lite .glass-card,
+body.effects-lite .instrument-card,
+body.effects-lite [data-testid="stMetric"] {
+    transform: none !important;
+    perspective: none !important;
+}
+
+body.effects-off #cthru-cursor-dot,
+body.effects-off #cthru-cursor-ring {
+    display: none !important;
+}
+
+/* 11. Glass Card Styling for Native Streamlit Bordered Containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(11, 16, 38, 0.78) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(124, 92, 255, 0.34) !important;
+    border-radius: 12px !important;
+    padding: 18px 20px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 12. High-Contrast Form Inputs, Textareas, Selectboxes (Accessibility & Visibility) */
+[data-testid="stTextInput"] div[data-baseweb="input"],
+[data-testid="stTextInput"] div[data-baseweb="base-input"],
+[data-testid="stTextArea"] div[data-baseweb="textarea"],
+[data-testid="stTextArea"] div[data-baseweb="base-input"],
+[data-testid="stNumberInput"] div[data-baseweb="input"],
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: rgba(15, 23, 48, 0.96) !important;
+    border: 1.5px solid rgba(148, 163, 214, 0.65) !important;
+    border-radius: 8px !important;
+    color: #F1F5FF !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"]:hover,
+[data-testid="stTextArea"] div[data-baseweb="textarea"]:hover,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+    border-color: rgba(124, 92, 255, 0.85) !important;
+}
+
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within,
+[data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    border-color: #22D3EE !important;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35) !important;
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stNumberInput"] input {
+    color: #F1F5FF !important;
+    -webkit-text-fill-color: #F1F5FF !important;
+    caret-color: #22D3EE !important;
+    background-color: transparent !important;
+}
+
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder {
+    color: #9AA4C7 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stTextInput"] label,
+[data-testid="stTextArea"] label,
+[data-testid="stSelectbox"] label,
+[data-testid="stNumberInput"] label {
+    color: #E8ECF8 !important;
+    font-weight: 500 !important;
+}

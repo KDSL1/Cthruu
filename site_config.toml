@@ -1,0 +1,33 @@
+[project]
+name = "C-THRU"
+tagline = "See through the clouds"
+contact_email = "contact@c-thru.space"
+ai_assistance_disclosure = ""
+expected_papers = 13
+
+[social_links]
+github = "https://github.com/KDSL1"
+linkedin = ""
+instagram = ""
+email = "contact@c-thru.space"
+twitter = ""
+
+[plans]
+demo_free_name = "Standard Access"
+demo_free_price = "Academic project, not for sale"
+pro_name = "Extended Research Access"
+pro_price = "Academic project, not for sale"
+enterprise_name = "Institutional Research"
+enterprise_price = "Academic project, not for sale"
+
+[plan_limits.free]
+max_runs_per_day = 3
+max_tiles_per_run = 4
+uncertainty_map = false
+description = "Academic project, not for sale. Standard local research limits."
+
+[plan_limits.pro]
+max_runs_per_day = 50
+max_tiles_per_run = 25
+uncertainty_map = true
+description = "Academic project, not for sale. Extended research limits with MC Dropout uncertainty view (when checkpoint supports dropout)."

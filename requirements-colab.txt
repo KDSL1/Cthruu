@@ -1,0 +1,14 @@
+# Google Colab Environment Reference (CUDA preinstalled packages)
+# Colab typically ships with standard CUDA-enabled PyTorch builds.
+# Use standard pip install commands in Colab environment:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt (without the +cpu suffix)
+
+torch>=2.1.0
+torchvision>=0.16.0
+rasterio==1.5.0
+numpy>=1.24.0,<2.3.0
+pandas>=2.0.0
+pyyaml>=6.0
+scipy>=1.11.0
+matplotlib>=3.8.0

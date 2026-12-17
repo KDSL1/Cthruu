@@ -1,0 +1,13 @@
+# Exact local environment dependencies
+torch==2.12.0+cpu
+torchvision==0.27.0+cpu
+rasterio==1.5.0
+numpy==2.2.6
+pandas==3.0.3
+pyyaml==6.0.3
+scipy==1.17.1
+matplotlib==3.11.0
+pytest==9.1.1
+streamlit==1.58.0
+bcrypt==5.0.0
+playwright==1.61.0

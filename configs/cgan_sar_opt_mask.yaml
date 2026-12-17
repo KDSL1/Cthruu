@@ -1,0 +1,35 @@
+# Phase 5: SAR-Conditioned cGAN (SARConditionedUNet Generator + 70x70 PatchGAN Discriminator)
+experiment_name: "cgan_sar_opt_mask"
+
+model:
+  architecture: "SARConditionedCGAN"
+  generator_architecture: "SARConditionedUNet"
+  discriminator_architecture: "PatchGANDiscriminator"
+  use_sar: true
+  in_channels: 6      # [B3_Green, B4_Red, B8_NIR, CloudMask, SAR_VV, SAR_VH]
+  out_channels: 3     # [B3_Green, B4_Red, B8_NIR]
+  base_channels: 64
+  depth: 4
+  dropout: 0.2
+  ndf: 64             # PatchGAN discriminator base channels (in_channels=9: X 6ch + optical 3ch)
+
+loss:
+  l1_weight: 1.0
+  ssim_weight: 0.5
+  adv_weight: 0.01    # Adversarial BCEWithLogits weight (pix2pix-style)
+  data_range: 1.0
+
+training:
+  epochs: 80
+  batch_size: 16
+  crop_size: 128      # Random 128x128 crops for training; full 256x256 for validation
+  lr_g: 0.0002
+  lr_d: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  weight_decay: 0.0001
+  early_stopping_patience: 15
+  mixed_precision: true
+  augment: true       # Flips and 90-degree rotations only
+  seeds: [42, 137, 2026]
+  preprocess_config: "configs/preprocess.yaml"

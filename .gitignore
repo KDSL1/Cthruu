@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Pytest & test cache
+.pytest_cache/
+.coverage
+htmlcov/
+.tmp/
+debug.log
+
+# C-THRU data, outputs, checkpoints, and experiment runs
+data/raw/
+data/manifest.csv
+outputs/
+experiments/
+checkpoints/
+*.pth
+*.zip
+*.tar.gz
+
+# IDE & OS
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# SQLite User & Message Databases
+*.db
+data/users.db
+data/users_backup.db
+data/messages.db
+data/user_data/
+
+# Environment variables, secrets, and compliance logs
+.env
+.streamlit/secrets.toml
+data/processed/compliance_log.csv
+data/processed/colab_pack/
+
+# Reference PDFs
+references/*.pdf
+scratch/ 

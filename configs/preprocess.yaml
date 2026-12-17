@@ -1,0 +1,41 @@
+# Single source of truth for C-THRU SEN12MS-CR preprocessing (Phase 3+)
+# Embedded in every future checkpoint's metadata and hashed into run_meta.json.
+
+preprocess_version: "2.0"
+dataset: "SEN12MS-CR"
+
+sar:
+  bands: ["VV", "VH"]
+  # VV [-25.0, 0.0] dB and VH [-32.5, 0.0] dB:
+  # Justified by measured percentiles on real tiles; original source not verified locally.
+  # Empirical statistics across 120 sampled real ROIs2017_winter tiles (all 6 common scenes):
+  #   VV: p01=-22.23 dB, p50=-10.15 dB, p99=-0.31 dB (0.26% < -25.0 dB)
+  #   VH: p01=-29.34 dB, p50=-17.03 dB, p99=-7.68 dB (0.17% < -32.5 dB vs 6.15% < -25.0 dB)
+  vv_db_min: -25.0
+  vv_db_max: 0.0
+  vh_db_min: -32.5
+  vh_db_max: 0.0
+  nan_policy: "replace_with_channel_min"
+
+optical:
+  sensor: "Sentinel-2 L1C (SEN12MS-CR)"
+  # False-colour 3-band subset: Green (B3), Red (B4), NIR (B8)
+  bands: ["B3_Green", "B4_Red", "B8_NIR"]
+  band_indices_0based: [2, 3, 7]
+  cirrus_band: "B10_Cirrus"
+  cirrus_band_index_0based: 10
+  scale_factor: 10000.0
+  clip_min: 0.0
+  clip_max: 1.0
+  # Scale integer dtypes (e.g. uint16 DN) by /scale_factor; floating dtypes are
+  # treated as already-scaled reflectance unless is_scaled=False is explicitly passed.
+  scaling_rule: "integer_dtype_or_explicit_flag"
+  nan_policy: "replace_with_zero"
+
+cloud_mask:
+  # Heuristic brightness + B10 cirrus detector (not s2cloudless ML classifier)
+  method: "heuristic_brightness_cirrus"
+  brightness_thresh: 0.20
+  cirrus_thresh: 0.015
+  dilation_radius_px: 3
+  default_mask_mode: "brightness_cirrus"

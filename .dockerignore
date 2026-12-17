@@ -1,0 +1,34 @@
+# Version control & caches
+.git/
+.gitignore
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.tmp/
+debug.log
+scratch/
+tests/
+notebooks/
+kaggle/
+references/
+docs/
+
+# Large local datasets, outputs, archives, and experiment runs
+data/raw/
+data/manifest.csv
+data/processed/colab_pack/
+data/processed/colab_pack.zip
+data/processed/cthru_code.zip
+data/processed/compliance_log.csv
+data/processed/data_manifest.json
+outputs/
+experiments/
+*.zip
+*.tar.gz
+
+# Local databases and secrets
+*.db
+data/user_data/
+.env
+.streamlit/secrets.toml

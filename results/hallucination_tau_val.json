@@ -1,0 +1,11 @@
+{
+  "tau": 0.1027,
+  "calibration_split": "val",
+  "calibration_scene": "108",
+  "n_tiles": 294,
+  "n_clear_pixels": 8424663,
+  "quantile": 0.95,
+  "clear_pixel_mae_median": 0.035967,
+  "clear_pixel_mae_mean": 0.044112,
+  "method": "95th percentile of cross-band mean absolute reflectance difference mean_c(|cloudy - clear|) over valid clear (non-cloud) pixels on VAL Scene 108. Any cloud-region pixel whose reconstruction MAE exceeds tau lies above 95% of natural cross-date radiometric variation on clear surfaces."
+}

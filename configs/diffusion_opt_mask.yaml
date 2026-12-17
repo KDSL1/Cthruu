@@ -1,0 +1,41 @@
+# Stage 3 Ablation: Optical-Only Diffusion Model (Cloudy Optical + Cloud Mask, NO SAR)
+experiment_name: "diffusion_opt_mask"
+
+model:
+  architecture: "SARConditionedDiffusion"
+  denoiser_architecture: "SARConditionedDiffusionUNet"
+  use_sar: false
+  out_channels: 3       # [B3_Green, B4_Red, B8_NIR]
+  base_channels: 48     # ~12.34M params (compact for 819-tile train split)
+  depth: 4
+  time_emb_dim: 192
+  dropout: 0.1
+
+diffusion:
+  timesteps: 1000
+  schedule: "cosine"    # "cosine" or "linear"
+  default_ddim_steps: 50
+  default_eta: 0.0
+
+loss:
+  cloud_weight: 5.0     # Upweight eps-MSE inside cloud mask (mask > 0.5)
+  clear_weight: 1.0
+
+training:
+  epochs: 80
+  batch_size: 16
+  crop_size: 128        # Random 128x128 crops for training; full 256x256 for VAL
+  lr: 0.0002
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  early_stopping_patience: 15
+  ema_decay: 0.995
+  mixed_precision: true
+  augment: true         # Dihedral flips and 90-degree rotations only
+  val_sample_every_epochs: 5
+  val_ddim_steps: 20
+  val_num_samples: 2
+  val_sample_max_tiles: 16
+  val_sample_eta: 0.0
+  seeds: [42, 137, 2026]
+  preprocess_config: "configs/preprocess.yaml"

@@ -1,0 +1,135 @@
+"""Phase 1 unit tests for the read-only SEN12MS-CR dataset audit module."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+
+import pytest
+
+from cthru.data.audit import (
+    PARTIAL_ARCHIVE_STATUS,
+    audit_sen12mscr,
+    compute_file_hash,
+)
+from cthru.paths import resolve_path
+
+FIXTURES_ROOT = resolve_path("tests/fixtures/sen12mscr")
+REAL_RAW_ROOT = resolve_path("data/raw/sen12mscr")
+REAL_MANIFEST_JSON = resolve_path("data/processed/data_manifest.json")
+
+
+def test_audit_reports_complete_partial_unpaired_and_partial_archives(tmp_path: Path):
+    """Audit on real fixture subset accurately classifies complete, partial, unpaired, and archives."""
+    raw_copy = tmp_path / "sen12mscr"
+
+    # Copy real fixture scene 102 (all 3 modalities, 7 patches each) -> complete scene
+    for mod_folder, scene_folder in [
+        ("ROIs2017_winter_s1", "s1_102"),
+        ("ROIs2017_winter_s2", "s2_102"),
+        ("ROIs2017_winter_s2_cloudy", "s2_cloudy_102"),
+    ]:
+        shutil.copytree(FIXTURES_ROOT / mod_folder / scene_folder, raw_copy / mod_folder / scene_folder)
+
+    # Create a partial scene 116 using real fixture files (2 s1, 2 s2, only 1 s2_cloudy)
+    src_s1 = sorted((FIXTURES_ROOT / "ROIs2017_winter_s1" / "s1_102").glob("*.tif"))[:2]
+    src_s2 = sorted((FIXTURES_ROOT / "ROIs2017_winter_s2" / "s2_102").glob("*.tif"))[:2]
+    src_s2c = sorted((FIXTURES_ROOT / "ROIs2017_winter_s2_cloudy" / "s2_cloudy_102").glob("*.tif"))[:1]
+
+    (raw_copy / "ROIs2017_winter_s1" / "s1_116").mkdir(parents=True)
+    (raw_copy / "ROIs2017_winter_s2" / "s2_116").mkdir(parents=True)
+    (raw_copy / "ROIs2017_winter_s2_cloudy" / "s2_cloudy_116").mkdir(parents=True)
+    for f in src_s1:
+        shutil.copy2(f, raw_copy / "ROIs2017_winter_s1" / "s1_116" / f.name.replace("_102_", "_116_"))
+    for f in src_s2:
+        shutil.copy2(f, raw_copy / "ROIs2017_winter_s2" / "s2_116" / f.name.replace("_102_", "_116_"))
+    for f in src_s2c:
+        shutil.copy2(f, raw_copy / "ROIs2017_winter_s2_cloudy" / "s2_cloudy_116" / f.name.replace("_102_", "_116_"))
+
+    # Create an unpaired scene 135 (s1 only, 1 real file)
+    (raw_copy / "ROIs2017_winter_s1" / "s1_135").mkdir(parents=True)
+    shutil.copy2(
+        src_s1[0],
+        raw_copy / "ROIs2017_winter_s1" / "s1_135" / src_s1[0].name.replace("_102_", "_135_"),
+    )
+
+    # Copy real SupportingDocument.txt & checksums.sha512 if present on disk
+    if (REAL_RAW_ROOT / "SupportingDocument.txt").exists():
+        shutil.copy2(REAL_RAW_ROOT / "SupportingDocument.txt", raw_copy / "SupportingDocument.txt")
+    if (REAL_RAW_ROOT / "checksums.sha512").exists():
+        shutil.copy2(REAL_RAW_ROOT / "checksums.sha512", raw_copy / "checksums.sha512")
+
+    # Add a small dummy partial archive filename to verify honest status reporting
+    partial_arc = raw_copy / "winter_s1_part.tar.gz"
+    partial_arc.write_bytes(b"partial-test-bytes")
+
+    out_json = tmp_path / "processed" / "data_manifest.json"
+    manifest = audit_sen12mscr(raw_dir=raw_copy, output_json=out_json, compute_patch_checksums=True)
+
+    assert out_json.exists()
+    s = manifest["summary"]
+    assert s["radar_s1_patches"] == 10   # 7 + 2 + 1
+    assert s["cloud_free_s2_patches"] == 9  # 7 + 2
+    assert s["cloudy_s2_patches"] == 8   # 7 + 1
+    assert s["total_tif_patches"] == 27
+    assert s["matched_triplets"] == 8    # 7 in 102 + 1 in 116
+    assert s["unpaired_tif_files"] == 3  # 2 in 116 + 1 in 135
+    assert s["matched_triplets"] * 3 + s["unpaired_tif_files"] == s["total_tif_patches"]
+
+    assert s["complete_scenes"] == ["102"]
+    assert [p["scene_id"] for p in s["partial_scenes"]] == ["116"]
+    assert [u["scene_id"] for u in s["unpaired_scenes"]] == ["135"]
+
+    # Check partial archive reported honestly
+    assert len(manifest["archive_files"]) == 1
+    assert manifest["archive_files"][0]["checksum_status"] == PARTIAL_ARCHIVE_STATUS
+    assert manifest["archive_files"][0]["sha512_verification"] == PARTIAL_ARCHIVE_STATUS
+
+    # Check SHA-256 computed on every .tif
+    tif_entries = [e for e in manifest["files"] if e["category"] == "patch_tif"]
+    assert len(tif_entries) == 27
+    assert all(isinstance(e["sha256"], str) and len(e["sha256"]) == 64 for e in tif_entries)
+
+    # Check official documentation & sha512 verification when SupportingDocument.txt was copied
+    if (REAL_RAW_ROOT / "SupportingDocument.txt").exists():
+        doc = manifest["official_documentation"]
+        assert doc["present"] is True
+        assert "CC-BY" in doc["sections"].get("License", "")
+        assert "10.1109/TGRS.2020.3024744" in doc["sections"].get("Associated publication", "")
+        sup_aux = [a for a in manifest["auxiliary_files"] if a["rel_path"] == "SupportingDocument.txt"]
+        assert len(sup_aux) == 1
+        assert sup_aux[0]["sha512_verification"] == "verified"
+
+
+def test_real_data_manifest_schema_and_counts():
+    """Validate the real data/processed/data_manifest.json once generated by audit.py."""
+    if not REAL_MANIFEST_JSON.exists():
+        pytest.skip("data/processed/data_manifest.json not yet generated")
+
+    manifest = json.loads(REAL_MANIFEST_JSON.read_text(encoding="utf-8"))
+    s = manifest["summary"]
+    assert s["radar_s1_patches"] == 6593
+    assert s["cloudy_s2_patches"] == 4144
+    assert s["cloud_free_s2_patches"] == 4943
+    assert s["total_tif_patches"] == 6593 + 4144 + 4943
+    assert s["matched_triplets"] * 3 + s["unpaired_tif_files"] == s["total_tif_patches"]
+
+    assert s["complete_scenes"] == ["102", "104", "107", "108", "112"]
+    assert [p["scene_id"] for p in s["partial_scenes"]] == ["116"]
+    assert manifest["scenes"]["116"]["counts"]["s2_cloudy"] == 530
+    assert manifest["scenes"]["116"]["counts"]["s1"] == 777
+    assert sorted([u["scene_id"] for u in s["unpaired_scenes"]]) == ["130", "135", "146", "21"]
+    assert manifest["scenes"]["130"]["counts"]["s1"] == 780
+    assert manifest["scenes"]["130"]["counts"]["s2"] == 552
+
+    # Partial archives must report "partial archive, cannot be verified"
+    assert len(manifest["archive_files"]) == 3
+    for arc in manifest["archive_files"]:
+        assert arc["checksum_status"] == PARTIAL_ARCHIVE_STATUS
+
+    # Official licence/citation recorded from SupportingDocument.txt
+    doc = manifest["official_documentation"]
+    assert doc["present"] is True
+    assert "CC-BY" in doc["sections"]["License"]
+    assert "10.1109/TGRS.2020.3024744" in doc["sections"]["Associated publication"]

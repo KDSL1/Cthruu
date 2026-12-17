@@ -1,0 +1,16 @@
+[server]
+maxUploadSize = 500
+
+[browser]
+gatherUsageStats = false
+
+[secrets]
+files = [".streamlit/secrets.toml"]
+
+[theme]
+base = "dark"
+primaryColor = "#7C5CFF"
+backgroundColor = "#05060F"
+secondaryBackgroundColor = "#0B1026"
+textColor = "#E8ECF8"
+font = "sans serif"

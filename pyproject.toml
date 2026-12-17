@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c-thru"
+version = "0.1.0"
+description = "Cloud removal for Sentinel-2 optical imagery (B3 Green, B4 Red, B8 NIR) fused with Sentinel-1 SAR (VV, VH) on a SEN12MS-CR winter 2017 subset"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "rasterio",
+    "numpy",
+    "pandas",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["scratch*", "experiments*", ".git", ".pytest_cache", "build", "dist"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]

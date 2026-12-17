@@ -1,0 +1,44 @@
+{
+  "checkpoint_name": "gen_only.pth",
+  "checkpoint_path": "experiments\\smoke2\\checkpoints\\gen_only.pth",
+  "checkpoint_sha256": "c64f0077b2b04ca776f7715b44ea6ac72e66656eeb7bfd24d9b5fa0f13776374",
+  "git_hash": "25c9956ca41a339ae7714e54dbbcbaf25502de03",
+  "epochs": 3,
+  "split": "val",
+  "scene_id": "108",
+  "tile_count": 294,
+  "date": "2026-11-30 16:24:51 UTC",
+  "cirrus_threshold": 0.015,
+  "train_cirrus_threshold": 0.015,
+  "aggregation_method": "mean_over_valid_tiles_ignoring_nan",
+  "model": {
+    "psnr_full": 16.325425835792558,
+    "ssim_full": 0.38572361440209846,
+    "sam_full": 0.25772250185207446,
+    "mse_full": 0.02640197510976775,
+    "psnr_cloud": 13.557939709810945,
+    "ssim_cloud": 0.13867923195493717,
+    "sam_cloud": 0.33197625943170084,
+    "mse_cloud": 0.04539910602112594
+  },
+  "baseline_cloudy": {
+    "psnr_full": 20.376197204198423,
+    "ssim_full": 0.6655702088830693,
+    "sam_full": 0.18110480829819936,
+    "mse_full": 0.01661847137884066,
+    "psnr_cloud": 18.258090966559493,
+    "ssim_cloud": 0.5650407052910599,
+    "sam_cloud": 0.20110898547925088,
+    "mse_cloud": 0.02555989568611311
+  },
+  "baseline_mean": {
+    "psnr_full": 27.74971246500761,
+    "ssim_full": 0.7815788618020729,
+    "sam_full": 0.24142444762242896,
+    "mse_full": 0.002351841657811062,
+    "psnr_cloud": 27.761470694279758,
+    "ssim_cloud": 0.774924260670865,
+    "sam_cloud": 0.2308780669592876,
+    "mse_cloud": 0.0023105236613049033
+  }
+}

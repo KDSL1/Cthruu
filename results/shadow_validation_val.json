@@ -1,0 +1,14 @@
+{
+  "split": "val",
+  "scene": "108",
+  "n_tiles": 294,
+  "tiles_with_detected_shadow": 78,
+  "mean_shadow_pct_valid": 0.2759,
+  "darkening_delta_nir": 0.03,
+  "mean_true_darkening_precision_nir": 0.0113,
+  "mean_nir_shift_detected_shadow": 0.02321,
+  "mean_nir_shift_nonshadow_clear": 0.03994,
+  "validation_criterion": "mean_true_darkening_precision_nir >= 0.60 AND mean_nir_shift_detected_shadow <= -0.03",
+  "shadow_mask_validated": false,
+  "recommendation": "Heuristic shadow mask COULD NOT BE VALIDATED on SEN12MS-CR winter tiles (no solar azimuth/zenith metadata and winter dark surfaces/water cause false positives). Recommend DROPPING 'Cloud-Shadow' from the paper title and reporting shadow-region analysis as an unvalidated limitation."
+}

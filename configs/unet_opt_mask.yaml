@@ -1,0 +1,28 @@
+# Phase 4 Ablation A: Cloudy Optical + Cloud Mask ONLY (NO SAR)
+experiment_name: "unet_opt_mask"
+
+model:
+  architecture: "SARConditionedUNet"
+  use_sar: false
+  in_channels: 4      # [B3_Green, B4_Red, B8_NIR, CloudMask]
+  out_channels: 3     # [B3_Green, B4_Red, B8_NIR]
+  base_channels: 64
+  depth: 4
+  dropout: 0.2
+
+loss:
+  l1_weight: 1.0
+  ssim_weight: 0.5
+  data_range: 1.0
+
+training:
+  epochs: 80
+  batch_size: 16
+  crop_size: 128      # Random 128x128 crops for training; full 256x256 for validation
+  lr: 0.0002
+  weight_decay: 0.0001
+  early_stopping_patience: 15
+  mixed_precision: true
+  augment: true       # Flips and 90-degree rotations only
+  seeds: [42, 137, 2026]
+  preprocess_config: "configs/preprocess.yaml"
